@@ -2,6 +2,7 @@
 using UnityEngine;
 using STRINGS;
 using static SharlesPlants.SharlesPlantsTuning;
+using System;
 
 namespace SharlesPlants
 {
@@ -28,12 +29,15 @@ namespace SharlesPlants
             matureDecor,
             flourishingDecor;
 
-        private static readonly EventSystem.IntraObjectHandler<SharlesPlant> SetReplantedTrueDelegate = new EventSystem.IntraObjectHandler<SharlesPlant>((System.Action<SharlesPlant, object>)((component, data) => component.replanted = true));
+        private static readonly Action<object, object> SetReplantedTrueDelegate = delegate (object component, object data)
+        {
+            ((SharlesPlant)component).replanted = true;
+        };
 
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
-            this.Subscribe<SharlesPlant>(1309017699, SharlesPlant.SetReplantedTrueDelegate);
+            Subscribe(1309017699, SetReplantedTrueDelegate, this);
         }
 
         protected override void OnSpawn()

@@ -97,7 +97,9 @@ namespace SharlesPlants
         //}
 
         // Register plants and seeds to the game
-        [HarmonyPatch(typeof(EntityConfigManager), "LoadGeneratedEntities")]
+        //[HarmonyPatch(typeof(EntityConfigManager), "LoadGeneratedEntities")]
+        [HarmonyPatch(typeof(Db))]
+        [HarmonyPatch("Initialize")]
         public static class EntityConfigManager_LoadGeneratedEntities_Patch
         {
             public static void Prefix()

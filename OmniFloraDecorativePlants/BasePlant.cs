@@ -20,9 +20,8 @@ namespace SharlesPlants
         
         public Notification CreateDeathNotification()
         {
-            return new Notification(CREATURES.STATUSITEMS.PLANTDEATH.NOTIFICATION, NotificationType.Bad, HashedString.Invalid, (notificationList, data) => CREATURES.STATUSITEMS.PLANTDEATH.NOTIFICATION_TOOLTIP + notificationList.ReduceMessages(false), "/t• " + gameObject.GetProperName());
+            return new Notification(CREATURES.STATUSITEMS.PLANTDEATH.NOTIFICATION, NotificationType.Bad, (notificationList, data) => CREATURES.STATUSITEMS.PLANTDEATH.NOTIFICATION_TOOLTIP + notificationList.ReduceMessages(false), "/t• " + gameObject.GetProperName());
         }
-        
     }
 
     public class StatesInstance : GameStateMachine<States, StatesInstance, BasePlant, object>.GameInstance
@@ -37,7 +36,7 @@ namespace SharlesPlants
 
         public override void InitializeStates(out BaseState defaultState)
         {
-            serializable = true;
+            serializable = StateMachine.SerializeType.ParamsOnly;
             defaultState = Alive;
 
             var plantname = CREATURES.STATUSITEMS.DEAD.NAME;

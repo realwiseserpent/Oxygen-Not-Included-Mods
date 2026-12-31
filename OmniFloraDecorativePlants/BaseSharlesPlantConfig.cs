@@ -37,6 +37,7 @@ namespace SharlesPlants
 
             EntityTemplates.ExtendEntityToBasicPlant(
                 template: plantEntityTemplate,
+                harvest: null,
                 temperature_lethal_low: tuning.lethalLow,
                 temperature_warning_low: tuning.warningLow,
                 temperature_warning_high: tuning.warningHigh,
